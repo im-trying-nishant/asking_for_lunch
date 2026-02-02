@@ -13,7 +13,6 @@
       --bg2: #ffeef6;
       --card: #ffffffcc;
       --yes: #ff3b7a;
-      --yesHover: #ff1f68;
     }
 
     * { box-sizing: border-box; }
@@ -24,18 +23,9 @@
       display: grid;
       place-items: center;
       background: radial-gradient(circle at top, var(--bg2), var(--bg1));
-      font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+      font-family: 'Comic Sans MS', sans-serif;
       overflow: hidden;
       padding: 16px;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
     }
 
     .card {
@@ -50,28 +40,14 @@
     }
 
     .bento-logo {
-      width: 85px;
-      height: 85px;
-      background: #fff;
-      margin: 0 auto 20px;
-      border-radius: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 45px;
-      box-shadow: 0 8px 25px rgba(255, 59, 122, 0.2);
-      border: 2px solid #ffdeeb;
+      font-size: 50px;
+      margin-bottom: 20px;
+      display: inline-block;
       animation: float 3s ease-in-out infinite;
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(5deg); }
-    }
-
-    h1, h2 {
-      margin: 12px 0 10px;
-      color: #333;
+      50% { transform: translateY(-10px); }
     }
 
     .button-zone {
@@ -79,7 +55,6 @@
       width: 100%;
       height: 150px;
       margin: 0 auto;
-      touch-action: none;
     }
 
     button {
@@ -93,61 +68,42 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(0,0,0,.14);
-      transition: transform .15s cubic-bezier(0.175, 0.885, 0.32, 1.275), background .12s ease;
+      transition: all 0.2s ease;
     }
 
-    #yesBtn {
-      left: 15%;
-      background: var(--yes);
-      color: #fff;
-      z-index: 10;
-    }
+    #yesBtn { left: 15%; background: var(--yes); color: #fff; z-index: 10; }
+    #noBtn { left: 60%; background: #e5e7eb; color: #111827; }
 
-    #noBtn {
-      left: 60%;
-      background: #e5e7eb;
-      color: #111827;
-    }
+    .result { display: none; animation: pop .5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
-    .result {
-      display: none;
-      margin-top: 10px;
-      animation: pop .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .result h2 {
-      font-size: 44px;
-      background: linear-gradient(to right, #ff3b7a, #ff94b4, #ff3b7a);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 5px;
-      animation: rainbow 3s linear infinite;
-    }
-
-    @keyframes rainbow {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-
-    .result-gif {
+    /* Jerry GIF Container */
+    .jerry-container {
       width: 100%;
-      max-width: 250px;
-      margin: 15px 0;
-      filter: drop-shadow(0 10px 20px rgba(255, 59, 122, 0.3));
+      max-width: 300px;
+      margin: 15px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(255, 59, 122, 0.2);
+      background: white;
+      position: relative;
     }
 
-    .back-btn {
-      position: static;
-      transform: none;
-      background: #fff;
-      border: 1.5px solid #ffdeeb;
+    .jerry-gif {
+      width: 100%;
+      display: block;
+    }
+
+    .fallback-jerry {
+      font-size: 80px;
+      padding: 20px;
+      display: none;
+    }
+
+    .go-text {
+      font-size: 26px;
+      font-weight: 900;
       color: #ff3b7a;
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 700;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-top: 10px;
+      margin: 10px 0;
     }
 
     @keyframes pop {
@@ -158,13 +114,13 @@
 </head>
 
 <body>
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confettiCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:9999;"></canvas>
 
-  <main class="card" id="mainCard">
+  <main class="card">
     <div id="inviteContent">
         <div class="bento-logo">🍱</div>
-        <h2>Suraksha, Shall we go for the lunch?</h2>
-        <p>I am thinking of ordering Chhole Chawal.</p>
+        <h2>Suraksha, Shall we go for lunch?</h2>
+        <p>I am thinking of ordering Chhole Chawal. 🍛</p>
 
         <section class="button-zone" id="zone">
           <button id="yesBtn">YESS!!</button>
@@ -173,13 +129,19 @@
     </div>
 
     <section class="result" id="result">
-      <h2>YAY! 🎉</h2>
-      <p>I'll swing by your desk at 12:30!</p>
+      <h1 class="go-text">YAY! 🎉</h1>
       
-      <img src="https://media.tenor.com/On7_5ba_L_8AAAAC/yay-happy.gif" alt="YAY" class="result-gif">
+      <div class="jerry-container">
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjQweTNpcXIwYXF1YWxveTN1Y2xjbjlsczUwaHgxcDJnaXprMzE1eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3gWIW0kbyLw94BCp4A/giphy.gif" 
+             alt="Jerry Celebration" 
+             class="jerry-gif"
+             onerror="this.style.display='none'; document.getElementById('fallback').style.display='block';">
+        
+        <div id="fallback" class="fallback-jerry">🐭🕺✨</div>
+      </div>
       
-      <br>
-      <button class="back-btn" onclick="resetPage()">← Changed my mind?</button>
+      
+      <button onclick="location.reload()" style="position:relative; transform:none; margin-top:15px; background:transparent; border:1px solid #ffdeeb; color:#ff3b7a; padding:8px 20px; border-radius:12px; cursor:pointer;">← Changed mind?</button>
     </section>
   </main>
 
@@ -189,36 +151,14 @@
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const result = document.getElementById("result");
-    const confettiCanvas = document.getElementById("confettiCanvas");
 
-    function resizeConfettiCanvas() {
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
-      confettiCanvas.width = Math.floor(window.innerWidth * dpr);
-      confettiCanvas.height = Math.floor(window.innerHeight * dpr);
-    }
-    resizeConfettiCanvas();
-    window.addEventListener("resize", resizeConfettiCanvas);
-
-    const confettiInstance = confetti.create(confettiCanvas, { resize: false });
+    const confettiInstance = confetti.create(document.getElementById("confettiCanvas"), { resize: true });
 
     function moveNo() {
       const z = zone.getBoundingClientRect();
       const b = noBtn.getBoundingClientRect();
-      
-      let newLeft = Math.random() * (z.width - b.width);
-      let newTop = Math.random() * (z.height - b.height);
-      
-      noBtn.style.left = newLeft + "px";
-      noBtn.style.top = newTop + "px";
-      
-      // Removed the yesScale logic here so Yes button stays constant
-    }
-
-    function resetPage() {
-        result.style.display = "none";
-        inviteContent.style.display = "block";
-        noBtn.style.left = "60%";
-        noBtn.style.top = "50%";
+      noBtn.style.left = Math.random() * (z.width - b.width) + "px";
+      noBtn.style.top = Math.random() * (z.height - b.height) + "px";
     }
 
     noBtn.addEventListener("pointerover", moveNo);
@@ -227,16 +167,14 @@
       inviteContent.style.display = "none";
       result.style.display = "block";
       
-      const duration = 4 * 1000;
+      const duration = 4000;
       const animationEnd = Date.now() + duration;
 
       const interval = setInterval(function() {
-        const timeLeft = animationEnd - Date.now();
-        if (timeLeft <= 0) return clearInterval(interval);
-
+        if (Date.now() > animationEnd) return clearInterval(interval);
         confettiInstance({
-          particleCount: 40,
-          startVelocity: 30,
+          particleCount: 50,
+          startVelocity: 35,
           spread: 360,
           origin: { x: Math.random(), y: Math.random() - 0.2 },
           colors: ['#ff3b7a', '#ffffff', '#ffd700']
